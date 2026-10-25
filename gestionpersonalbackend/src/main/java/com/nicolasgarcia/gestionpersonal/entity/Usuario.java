@@ -3,6 +3,7 @@ package com.nicolasgarcia.gestionpersonal.entity;
 import com.nicolasgarcia.gestionpersonal.enums.usuario.Rol;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 @Table(name = "usuario")
 @Data
+@Builder
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

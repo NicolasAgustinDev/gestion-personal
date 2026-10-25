@@ -3,7 +3,7 @@ import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesReporteDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesRequestDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesResponseDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesUpdateDTO;
-import com.nicolasgarcia.gestionpersonal.service.imp.employees.EmployeeServiceImp;
+import com.nicolasgarcia.gestionpersonal.service.imp.EmployeeServiceImp;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

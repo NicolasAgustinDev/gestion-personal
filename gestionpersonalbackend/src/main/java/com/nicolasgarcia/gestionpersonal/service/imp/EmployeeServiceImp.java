@@ -1,4 +1,4 @@
-package com.nicolasgarcia.gestionpersonal.service.imp.employees;
+package com.nicolasgarcia.gestionpersonal.service.imp;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesReporteDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesRequestDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesResponseDTO;
@@ -124,6 +124,4 @@ public class EmployeeServiceImp implements EmployeeService {
                 inactivos.get()
         );
     }
-
-
 }
