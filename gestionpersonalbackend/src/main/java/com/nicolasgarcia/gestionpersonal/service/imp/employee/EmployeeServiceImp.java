@@ -1,4 +1,4 @@
-package com.nicolasgarcia.gestionpersonal.service.imp;
+package com.nicolasgarcia.gestionpersonal.service.imp.employee;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesReporteDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesRequestDTO;
 import com.nicolasgarcia.gestionpersonal.dto.employee.EmployeesResponseDTO;

@@ -1,0 +1,2 @@
+docker compose up -d   
+.\mvnw.cmd "-Dspring.profiles.active=test" -Dtest=EmployeesControllerIntegrationTest test
