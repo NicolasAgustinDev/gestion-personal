@@ -14,6 +14,6 @@ public class LoginResponseDTO {
     private long id;
     private String nombre;
     private Rol rol;
-    private String token;
-    private String tokenRefresh;
+    private String accessToken;
+    private String refreshToken;
 }

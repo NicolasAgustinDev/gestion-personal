@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function eliminarEmpleado(id){
     try{
 
+        
         // Confirmación antes de Eliinar
         const confirmar = confirm( "¿Estás seguro de que querés eliminar este empleado?" );
 
@@ -17,15 +18,10 @@ async function eliminarEmpleado(id){
             return;
         }
 
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/employees/${id}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            }
-        );
+        
+        const response = await apiFetch(`/employees/${id}` ,{
+            method : "DELETE"
+        });
         if (response.ok) {
             alert("Empleado eliminado correctamente");
             obtenerEmpleados();

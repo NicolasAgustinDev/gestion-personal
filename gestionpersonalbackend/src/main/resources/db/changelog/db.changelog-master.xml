@@ -6,13 +6,19 @@
         http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
 
-    <changeSet id="1" author="nicolas">
+    <changeSet id="1"
+               author="nicolas"
+               logicalFilePath="src/main/resources/db/changelog/db.changelog-master.xml"
+    >
         <addColumn tableName="categoria">
             <column name="sueldo" type="DECIMAL(10,2)"/>
         </addColumn>
     </changeSet>
 
-    <changeSet id="2" author="nicolas">
+    <changeSet id="2"
+               author="nicolas"
+               logicalFilePath="src/main/resources/db/changelog/db.changelog-master.xml"
+    >
         <addColumn tableName="categoria">
             <column name="estado" type="BOOLEAN" defaultValueBoolean="true">
                 <constraints nullable="false"/>
@@ -20,7 +26,10 @@
         </addColumn>
     </changeSet>
 
-    <changeSet id="010-create-table-usuario" author="nicolas">
+    <changeSet id="010-create-table-usuario"
+               author="nicolas"
+               logicalFilePath="src/main/resources/db/changelog/db.changelog-master.xml"
+    >
 
         <createTable tableName="usuario">
 
@@ -60,7 +69,10 @@
 
         </createTable>
     </changeSet>
-    <changeSet id="crear-refresh-token" author="nicolas">
+    <changeSet id="crear-refresh-token"
+               author="nicolas"
+               logicalFilePath="src/main/resources/db/changelog/db.changelog-master.xml"
+    >
 
         <createTable tableName="refresh_token">
 

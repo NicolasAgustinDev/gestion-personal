@@ -80,7 +80,7 @@ public class CategoriaServiceImp implements CategoriaService {
     public CategoriaResponseDTO update(Long id, CategoriaUpdateDTO updateDTO){
         Categoria cat = categoriaRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundExcepcion("Categoria no encontrada" + id));
-        if(categoriaRepository.existsByCodigo(updateDTO.getCodigo())){
+        if(categoriaRepository.existsByCodigoAndIdNot(updateDTO.getCodigo(), id)){
             throw new ResourceAlreadyExistsException(
                     "Ya existe una categoria con ese codigo"
             );

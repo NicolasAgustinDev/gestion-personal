@@ -20,17 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         try {
-            const token = localStorage.getItem("token");
-            const response = await fetch("http://localhost:8080/categoria", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
 
+            const response = await apiFetch(`/categoria`, {
+                method: "POST",
                 body: JSON.stringify(categoria)
             });
-
+        
             if (response.ok) {
                 alert("Categoria agregado correctamente");
                 // Limpiar formulario

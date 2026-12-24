@@ -23,12 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function obtenerUsuarios(){
     try{
-        const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:8080/usuario" ,{
+        const response = await apiFetch(`/usuario`, {
             method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
         });
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);

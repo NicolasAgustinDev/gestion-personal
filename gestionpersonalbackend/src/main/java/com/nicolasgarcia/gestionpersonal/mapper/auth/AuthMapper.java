@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class AuthMapper {
     public LoginResponseDTO toDTO(Usuario usuario,
-                                  String token,
-                                  String tokenRefresh) {
+                                  String accessToken,
+                                  String refreshToken) {
         if (usuario == null) {
             return null;
         }
@@ -17,8 +17,8 @@ public class AuthMapper {
                 .id(usuario.getId())
                 .nombre(usuario.getNombre())
                 .rol(usuario.getRol())
-                .token(token)
-                .tokenRefresh(tokenRefresh)
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
                 .build();
     }
 

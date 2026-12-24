@@ -6,14 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
 })
 async function getUsuario(){
     try{
-        const token = localStorage.getItem("token");
 
-        const response = await fetch("http://localhost:8080/usuario/me" ,{
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+        const response = await apiFetch(`/usuario/me`, {
+            method: "GET"
         });
+
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
@@ -63,16 +60,11 @@ async function modificarUsuario(formulario){
             email : document.getElementById("profileEmail").value
         };
 
-        const token = localStorage.getItem("token");
-
-        const response = await fetch("http://localhost:8080/usuario/me" ,{
+        const response = await apiFetch(`/usuario/me`, {
             method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
             body: JSON.stringify(usuarioActualizado)
         });
+
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }

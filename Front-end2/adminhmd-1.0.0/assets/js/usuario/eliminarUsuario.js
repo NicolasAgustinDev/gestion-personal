@@ -17,15 +17,11 @@ async function eliminarUsuario(id){
             return;
         }
 
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/usuario/${id}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            }
-        );
+        const response = await apiFetch(`/usuario/${id}`, {
+            method: "DELETE"
+        });
+        
+        
         if (response.ok) {
             alert("Usuario eliminado correctamente");
             obtenerUsuarios();

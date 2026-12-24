@@ -10,13 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
             password : document.getElementById("password").value
         };
         try {
-            const response = await fetch("http://localhost:8080/auth/register", {
+            const response = await apiFetch(`/auth/register`, {
                 method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
+                auth: false,
                 body: JSON.stringify(usuario)
             });
 
@@ -31,5 +27,4 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Error:", error);
         }
     });
-
 })

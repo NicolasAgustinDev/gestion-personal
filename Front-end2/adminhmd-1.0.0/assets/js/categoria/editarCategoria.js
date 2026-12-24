@@ -3,12 +3,8 @@
 //  ==========================================
 async function getCategoria(id) {
     try {
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/categoria/${id}`,{
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
+        const response = await apiFetch(`/categoria/${id}`,{
+            method: "GET"
         });
 
         if (!response.ok) {
@@ -70,21 +66,12 @@ async function editarCategoria(formulario) {
 
             estado: document.getElementById("editEstado").checked
         };
-        const token = localStorage.getItem("token");
-        const response = await fetch(
-            `http://localhost:8080/categoria/${id}`,
-            {
-                method: "PUT",
 
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
-
-                body: JSON.stringify(categoriaActualizado)
-            }
-        );
-
+        const response = await apiFetch(`/categoria/${id}`, {
+            method: "PUT",
+            body: JSON.stringify(categoriaActualizado)
+        });
+        
         if (response.ok) {
             alert("Categoria modificado correctamente");
             //Cerrar el modal

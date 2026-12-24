@@ -84,15 +84,15 @@ public class AuthServiceImp implements AuthService {
                 (CustomUserDetails) authentication.getPrincipal();
 
         Usuario usuario = userDetails.getUsuario();
-        String jwt = jwtService.generateToken(userDetails);
-        String tokenRefresh = jwtService.generateRefreshToken(userDetails);
+        String accessToken = jwtService.generateToken(userDetails);
+        String refreshToken = jwtService.generateRefreshToken(userDetails);
         RefreshToken refreshTokenEntity = new RefreshToken();
-        refreshTokenEntity.setToken(tokenRefresh);
+        refreshTokenEntity.setToken(refreshToken);
         refreshTokenEntity.setUsuario(usuario);
         refreshTokenEntity.setFechaExpiracion(jwtService.getRefreshExpiration());
         refreshTokenEntity.setRevocado(false);
         tokenRepository.save(refreshTokenEntity);
-        return authMapper.toDTO(usuario,jwt,tokenRefresh);
+        return authMapper.toDTO(usuario,accessToken,refreshToken);
     }
 
     // ============================

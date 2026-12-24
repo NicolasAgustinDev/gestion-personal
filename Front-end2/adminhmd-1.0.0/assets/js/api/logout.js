@@ -6,7 +6,7 @@ document.getElementById("btnLogout").addEventListener("click", (e) => {
 async function logout() {
     const tokenRefresh = localStorage.getItem("tokenRefresh");
     try{
-        const response = await fetch("http://localhost:8080/auth/logout", {
+        const response = await fetch(`${API_URL}/auth/logout`, {
                 method: "POST",
                 headers: {
                     "Authorization" : `Bearer ${tokenRefresh}`

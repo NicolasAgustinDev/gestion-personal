@@ -17,15 +17,10 @@ async function eliminarCategoria(id){
             return;
         }
 
-        const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/categoria/${id}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                },
-            }
-        );
+        const response = await apiFetch(`/categoria/${id}`, {
+                method: "DELETE"
+            });
+
         if (response.ok) {
             alert("Categoria eliminada correctamente");
             obtenerCategorias();

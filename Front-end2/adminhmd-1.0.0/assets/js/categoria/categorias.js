@@ -6,12 +6,7 @@ async function obtenerCategorias() {
     try {
         const token = localStorage.getItem("token");
 
-        const response = await fetch("http://localhost:8080/categoria",{
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        });
+        const response = await apiFetch(`/categoria`);
         
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);

@@ -7,23 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
             password : document.getElementById("password").value
         };
         try {
-            const response = await fetch("http://localhost:8080/auth/login", {
+            const response = await apiFetch(`/auth/login`, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
+                auth: false,
                 body: JSON.stringify(usuario)
             });
 
             if (response.ok) {
                 // Guardar los tokens
                 const data = await response.json();
-                localStorage.setItem("token", data.token);
-                localStorage.setItem("tokenRefresh", data.tokenRefresh);
+                localStorage.setItem("token", data.accessToken);
+                localStorage.setItem("tokenRefresh", data.refreshToken);
 
-                console.log("token:", data.token);
-                console.log("tokenRefresh:", data.tokenRefresh);
+                console.log("token:", data.accessToken);
+                console.log("tokenRefresh:", data.refreshToken);
                 alert("Inicio de Sesion correcto");
                 window.location.href = "index.html";
             } else {

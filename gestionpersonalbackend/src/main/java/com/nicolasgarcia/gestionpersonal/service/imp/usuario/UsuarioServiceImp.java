@@ -64,12 +64,14 @@ public class UsuarioServiceImp implements UsuarioService {
                                                        UsuarioUpdateMeDTO dto){
         CustomUserDetails customUserDetails =(CustomUserDetails)authentication.getPrincipal();
         Usuario usuario = customUserDetails.getUsuario();
-        if (usuarioRepository.existsByEmail(dto.getEmail())){
+        if (usuarioRepository.existsByEmailAndIdNot(
+                dto.getEmail(), usuario.getId())){
             throw new ResourceAlreadyExistsException(
                     "Ya existe un usuario con ese email"
             );
         }
-        if(usuarioRepository.existsByUsername(dto.getUsername())){
+        if(usuarioRepository.existsByEmailAndIdNot(
+                dto.getEmail(), usuario.getId())){
             throw new ResourceAlreadyExistsException(
                     "Ya existe un usuario con ese username"
             );
@@ -96,12 +98,14 @@ public class UsuarioServiceImp implements UsuarioService {
     public UsuarioResponseDTO update(Long id, UsuarioUpdateDTO updateDTO){
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundExcepcion("Usuario no encontrado" + id));
-        if (usuarioRepository.existsByEmail(updateDTO.getEmail())){
+        if (usuarioRepository.existsByEmailAndIdNot(
+                updateDTO.getEmail(), id)){
             throw new ResourceAlreadyExistsException(
                     "Ya existe un usuario con ese email"
             );
         }
-        if(usuarioRepository.existsByUsername(updateDTO.getUsername())){
+        if(usuarioRepository.existsByUsernameAndIdNot(
+                updateDTO.getUsername(), id)){
             throw new ResourceAlreadyExistsException(
                     "Ya existe un usuario con ese username"
             );

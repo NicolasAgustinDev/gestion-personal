@@ -93,7 +93,8 @@ public class EmployeeServiceImp implements EmployeeService {
         // 1️⃣ Buscar empleado existente
         Employee emp = employeesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundExcepcion("Empleado no encontrado"));
-        if(employeesRepository.existsByDni(updateDTO.getDni())){
+        if(employeesRepository.existsByDniAndIdNot(
+                updateDTO.getDni(), id)){
             throw new ResourceAlreadyExistsException(
                     "Ya existe un empleado con ese DNI"
             );

@@ -20,20 +20,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     })
 });
+
 async function obtenerEmpleados() {
     try {
-        const token = localStorage.getItem("token");
-
-        const payload = JSON.parse(atob(token.split(".")[1]));
-
-        const username = payload.sub;
-
-        const response = await fetch("http://localhost:8080/employees" ,{
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        });
+        const response = await apiFetch(`/employees`);
+        
         if (!response.ok) {
             throw new Error(`Error HTTP: ${response.status}`);
         }
