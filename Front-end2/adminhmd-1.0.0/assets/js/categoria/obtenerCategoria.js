@@ -1,19 +1,17 @@
-function obtenerCategoria(categoriaId){
-    switch(categoriaId){
-        case 2:{
-            return '<span class="badge bg-dark">Oficial Multiple</span>'
+async function obtenerCategorias() {
+    try {
+        const response = await apiFetch("/categoria");
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
         }
-        case 3:{
-            return'<span class="badge bg-dark">Operario Especializado</span>'
-        }
-        case 4:{
-            return'<span class="badge bg-dark">Ingresante</span>'
-        }
-        case 5:{
-            return'<span class="badge bg-dark">Medio Oficial</span>'
-        }
-        case 6:{
-            return'<span class="badge bg-dark">Operario Multiple</span>'
-        }
+
+        const categorias = await response.json();
+
+        return categorias;
+
+    } catch (error) {
+        console.error("Error al obtener categorías:", error);
+        throw error;
     }
 }

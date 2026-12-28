@@ -4,8 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function obtenerCategorias() {
     try {
-        const token = localStorage.getItem("token");
-
         const response = await apiFetch(`/categoria`);
         
         if (!response.ok) {

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-
+    cargarSelectCategorias();
     const formulario = document.getElementById("anadirEmpleados");
 
     formulario.addEventListener("submit", async (e) => {

@@ -3,8 +3,6 @@
 //  ==========================================
 async function getEmpleado(id) {
     try {
-        const token = localStorage.getItem("token");
-
         const response = await apiFetch(`/employees/${id}`,{
             method :"GET"
         });
@@ -28,7 +26,7 @@ async function getEmpleado(id) {
         empleado.email;
         document.getElementById("editFechaIngreso").value =
         empleado.fechaingreso;
-        document.getElementById("editCategoria").value =
+        document.getElementById("categoria").value =
         empleado.categoriaId;
         document.getElementById("editEstado").checked =
         empleado.estado;
@@ -84,7 +82,7 @@ async function modificarEmpleado(formulario) {
             fechaingreso: document.getElementById("editFechaIngreso").value,
 
             categoriaId: parseInt(
-                document.getElementById("editCategoria").value
+                document.getElementById("categoria").value
             ),
             estado: document.getElementById("editEstado").checked
         };
